@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>She Has the Voice — Let Us Build Her a Body</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0e0c09;
+  --paper: #f5f0e8;
+  --paper2: #ece7da;
+  --gold: #b8912a;
+  --gold-light: #d4a94a;
+  --teal: #1a6b5a;
+  --teal-light: #2a8a74;
+  --red: #8b2318;
+  --muted: #5a5448;
+  --faint: #9a9286;
+  --rule: rgba(14,12,9,0.15);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { background: var(--paper); color: var(--ink); font-family: 'Cormorant Garamond', Georgia, serif; }
+
+body {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 2rem 8rem;
+  background: var(--paper);
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 31px, rgba(14,12,9,0.04) 31px, rgba(14,12,9,0.04) 32px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* MASTHEAD */
+.masthead {
+  border-bottom: 3px double var(--ink);
+  padding: 3.5rem 0 2rem;
+  text-align: center;
+  position: relative;
+  margin-bottom: 0;
+}
+
+.journal-name {
+  font-family: 'IM Fell English', serif;
+  font-size: 11px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+.main-title {
+  font-family: 'IM Fell English', serif;
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  margin-bottom: 1rem;
+  color: var(--ink);
+}
+
+.main-title em {
+  font-style: italic;
+  color: var(--teal);
+}
+
+.subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--muted);
+  margin-bottom: 2rem;
+  line-height: 1.5;
+}
+
+.byline-block {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.byline-block div { display: flex; flex-direction: column; gap: 4px; }
+.byline-block span:first-child { color: var(--faint); font-size: 9px; }
+.byline-block span:last-child { color: var(--ink); font-weight: 500; }
+
+/* SCRIPTURE PULLOUT */
+.scripture {
+  background: var(--paper2);
+  border-left: 4px solid var(--gold);
+  padding: 1.5rem 2rem;
+  margin: 3rem 0;
+  position: relative;
+}
+.scripture::before {
+  content: '\201C';
+  font-family: 'IM Fell English', serif;
+  font-size: 5rem;
+  color: var(--gold-light);
+  position: absolute;
+  top: -0.5rem;
+  left: 0.75rem;
+  line-height: 1;
+  opacity: 0.6;
+}
+.scripture p {
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: 1.4rem;
+  line-height: 1.55;
+  color: var(--ink);
+  padding-left: 1.5rem;
+}
+.scripture cite {
+  display: block;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  margin-top: 0.75rem;
+  padding-left: 1.5rem;
+  font-style: normal;
+}
+
+/* BODY TEXT */
+.section {
+  margin: 3rem 0;
+  position: relative;
+  z-index: 1;
+}
+
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+h2 {
+  font-family: 'IM Fell English', serif;
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: 1.25rem;
+  color: var(--ink);
+}
+
+h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  font-style: italic;
+  margin: 2rem 0 0.75rem;
+  color: var(--teal);
+}
+
+p {
+  font-size: 1.15rem;
+  line-height: 1.75;
+  color: var(--ink);
+  margin-bottom: 1.25rem;
+  font-weight: 300;
+}
+
+p strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.lead {
+  font-size: 1.35rem;
+  line-height: 1.65;
+  font-style: italic;
+  color: var(--muted);
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 1.75rem;
+}
+
+/* DROPCAP */
+.dropcap::first-letter {
+  font-family: 'IM Fell English', serif;
+  font-size: 5.5rem;
+  line-height: 0.75;
+  float: left;
+  margin: 0.1rem 0.15rem -0.1rem 0;
+  color: var(--teal);
+}
+
+/* PHASE TIMELINE */
+.timeline {
+  margin: 2.5rem 0;
+  border-top: 2px solid var(--ink);
+}
+
+.phase-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  border-bottom: 1px solid var(--rule);
+  gap: 0;
+}
+
+.phase-year {
+  padding: 1.5rem 1.25rem 1.5rem 0;
+  border-right: 1px solid var(--rule);
+}
+
+.phase-year .yr {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.phase-year .num {
+  font-family: 'IM Fell English', serif;
+  font-size: 2.5rem;
+  color: var(--gold);
+  line-height: 1;
+  margin-top: 0.25rem;
+}
+
+.phase-content {
+  padding: 1.5rem 0 1.5rem 1.5rem;
+}
+
+.phase-content h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--ink);
+}
+
+.phase-content p {
+  font-size: 1rem;
+  margin: 0;
+  color: var(--muted);
+}
+
+.phase-content .tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.tech-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border: 1px solid var(--rule);
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.tech-tag.hot {
+  border-color: var(--teal);
+  color: var(--teal);
+  background: rgba(26,107,90,0.06);
+}
+
+/* PULLQUOTE */
+.pullquote {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  margin: 3rem -2rem;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  background: var(--paper2);
+}
+
+.pullquote p {
+  font-family: 'IM Fell English', serif;
+  font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+  line-height: 1.35;
+  font-style: italic;
+  color: var(--ink);
+  margin: 0;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.pullquote .attr {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  margin-top: 1rem;
+  text-transform: uppercase;
+}
+
+/* FORM FACTOR GRID */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--rule);
+  margin: 2rem 0;
+}
+
+.form-cell {
+  padding: 1.5rem;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.form-cell:nth-child(2n) { border-right: none; }
+.form-cell:nth-last-child(-n+2) { border-bottom: none; }
+
+.form-cell .form-era {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.form-cell h5 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: var(--ink);
+}
+
+.form-cell p {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* FUNDING TABLE */
+.funding-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.95rem;
+}
+
+.funding-table th {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.6rem 0.75rem;
+  border-bottom: 2px solid var(--ink);
+  text-align: left;
+}
+
+.funding-table td {
+  padding: 0.9rem 0.75rem;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.funding-table td:first-child {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--gold);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.funding-table td:last-child {
+  color: var(--muted);
+  font-style: italic;
+  font-size: 0.95rem;
+}
+
+/* RULE DIVIDERS */
+.rule-ornament {
+  text-align: center;
+  color: var(--gold);
+  font-size: 1.2rem;
+  letter-spacing: 0.5em;
+  margin: 2.5rem 0;
+  opacity: 0.6;
+}
+
+/* FINAL CHARGE */
+.final-charge {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 3rem 2.5rem;
+  margin: 3rem -2rem 0;
+}
+
+.final-charge h2 {
+  font-family: 'IM Fell English', serif;
+  color: var(--gold-light);
+  font-size: 2rem;
+  margin-bottom: 1.25rem;
+}
+
+.final-charge p {
+  color: rgba(245,240,232,0.8);
+  font-size: 1.1rem;
+  line-height: 1.75;
+}
+
+.final-charge p strong {
+  color: var(--gold-light);
+}
+
+.final-charge p em {
+  color: var(--paper);
+  font-style: italic;
+}
+
+/* FOOTNOTES */
+.footnote-rule {
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: 3rem 0 1.5rem;
+  width: 30%;
+}
+
+.footnote {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--faint);
+  line-height: 1.6;
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 600px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .form-cell { border-right: none; border-bottom: 1px solid var(--rule); }
+  .form-cell:last-child { border-bottom: none; }
+  .phase-row { grid-template-columns: 100px 1fr; }
+  .byline-block { gap: 1.5rem; flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="journal-name">Symbiotic Mobility Systems — Vision Paper · Series I</div>
+  <h1 class="main-title">She Has the <em>Voice.</em><br>Let Us Build Her a Body.</h1>
+  <p class="subtitle">A three-year roadmap to restore autonomous mobility<br>for non-ambulatory individuals with cerebral palsy<br>through multi-modal AI and exoskeletal robotics</p>
+  <div class="byline-block">
+    <div><span>Lead Architect</span><span>Family Research Group</span></div>
+    <div><span>Domain</span><span>Robotics · AI · HCI</span></div>
+    <div><span>Classification</span><span>Open Vision Paper</span></div>
+    <div><span>Horizon</span><span>2025 — 2028</span></div>
+  </div>
+</header>
+
+<div class="scripture">
+  <p>At that time the lame will leap like a deer, and the mute tongue shout for joy.</p>
+  <cite>— Isaiah 35:6 · The verse that began this project</cite>
+</div>
+
+<div class="section">
+  <p class="lead">This paper is not a grant proposal. It is a declaration of intent. It begins with one girl, one family, and one question that has no acceptable answer yet: why, in 2025, must a person who can think, feel, communicate, and desire — be carried?</p>
+
+  <p class="dropcap">She communicates through sign language. She tracks with her eyes. She moves her head. She controls her breath. She has partial use of her hands. She has more to say than most people in any room she enters. What she does not have is a body that obeys her. That is an engineering problem. And engineering problems have solutions.</p>
+
+  <p>This paper maps what we believe is possible in three years — not the three years of steady, cautious incremental research that fills most academic journals, but three years of the kind of velocity that becomes possible when a motivated team, abundant compute, modern AI tooling, and a real patient who lives in your house converge on a single problem.</p>
+
+  <p>We are not building a better wheelchair. We are building a new relationship between a human nervous system and a mechanical body — a relationship in which she is always in command, and the machine is always listening.</p>
+</div>
+
+<div class="rule-ornament">· · ·</div>
+
+<div class="section">
+  <div class="section-label">Part I · The Problem</div>
+  <h2>What Cerebral Palsy Actually Takes — and What It Leaves</h2>
+
+  <p>Cerebral palsy affects the motor cortex. It does not affect intelligence, emotion, desire, personality, or will. The tragedy of severe CP is not cognitive — it is mechanical. The signals that a fully capable mind sends to a body arrive corrupted, delayed, amplified, suppressed. The brain works. The transmission fails.</p>
+
+  <p>Current assistive technology treats this as a communication problem: build a better interface between her intent and a device. Eye-gaze AAC devices. Sip-and-puff wheelchairs. Switch-scanning systems. These are remarkable achievements. They are also, fundamentally, keyboards. They give her a way to press buttons. They do not give her a body.</p>
+
+  <p>The question we are asking is different: <strong>what if the machine learned her language, rather than teaching her ours?</strong> What if, instead of training her to produce clean, consistent signals that a 1990s-era interface can parse, we built an AI system sophisticated enough to understand the full richness and variability of what she already does — her gaze patterns, her head movements, her breath rhythms, her partial hand gestures, her facial expressions — and acted on that understanding in the physical world?</p>
+
+  <h3>What she currently controls</h3>
+
+  <p>Clinical assessment identifies five reliable voluntary channels: <strong>eye gaze</strong> (directional, sustained, with intent), <strong>head movement</strong> (nodal and rotational, against a background of some involuntary dystonic movement), <strong>partial bilateral hand</strong> (grip initiation, thumb movement, wrist flexion), <strong>breath control</strong> (sip and puff, variable pressure), and <strong>facial expression</strong> (volitional smile, brow raise, eye squeeze). She also uses a personal sign vocabulary with family members.</p>
+
+  <p>This is not a sparse signal. This is a five-channel, multi-modal, continuous intent stream. No current commercial mobility system reads more than one or two of these channels simultaneously. We intend to read all five, fuse them in real time, and act on the result.</p>
+</div>
+
+<div class="pullquote">
+  <p>The wheelchair is not the destination. It is the first conversation between her and the machine — the one in which the machine learns to listen.</p>
+  <div class="attr">Symbiotic Mobility Systems · Design Principle 1</div>
+</div>
+
+<div class="section">
+  <div class="section-label">Part II · The Three-Year Arc</div>
+  <h2>From Wheelchair to Wearable: A Staged Architecture</h2>
+
+  <p>We do not begin with the exoskeleton. We begin with what exists — a powered wheelchair — and we layer intelligence onto it until it knows her well enough that when we one day remove the chair and put the intelligence into a wearable structure, the transition is a continuation, not a restart. Every system we build in phase one is a component we carry into phase three.</p>
+
+  <div class="timeline">
+    <div class="phase-row">
+      <div class="phase-year">
+        <div class="yr">Year</div>
+        <div class="num">01</div>
+      </div>
+      <div class="phase-content">
+        <h4>The Listening Machine — Multi-Modal Intent Interface</h4>
+        <p>A ROS2-based sensor fusion system reading all five channels simultaneously. Intent prediction via LSTM/transformer architecture trained on her specific signal corpus. Shared autonomy: the machine assists when she commands, yields when she overrides, stops when she says stop. The wheelchair moves by her will, not by joystick. Target: she navigates her home without caregiver assistance for routine journeys.</p>
+        <div class="tech-tags">
+          <span class="tech-tag hot">Eye gaze tracking</span>
+          <span class="tech-tag hot">MediaPipe</span>
+          <span class="tech-tag hot">ROS2</span>
+          <span class="tech-tag hot">Intent LSTM</span>
+          <span class="tech-tag">Sip-puff</span>
+          <span class="tech-tag">LiDAR SLAM</span>
+          <span class="tech-tag">Jetson Orin</span>
+        </div>
+      </div>
+    </div>
+    <div class="phase-row">
+      <div class="phase-year">
+        <div class="yr">Year</div>
+        <div class="num">02</div>
+      </div>
+      <div class="phase-content">
+        <h4>The Learning Body — Personalised Neuro-Adaptive Control</h4>
+        <p>Six months of longitudinal data from phase one produces a personalised model of her intent that no off-the-shelf system could approximate. We use this corpus to fine-tune a foundation model for motor intent prediction — trained on her, for her. Simultaneously, we introduce a lightweight lower-body exoskeletal frame, worn over clothing, that begins to assist standing transfers. The chair and the frame operate in concert. The machine learns what assisted standing feels like for her body specifically.</p>
+        <div class="tech-tags">
+          <span class="tech-tag hot">Foundation model fine-tuning</span>
+          <span class="tech-tag hot">Imitation learning</span>
+          <span class="tech-tag hot">Exo frame v1</span>
+          <span class="tech-tag">Force/torque sensing</span>
+          <span class="tech-tag">EMG electrodes</span>
+          <span class="tech-tag">Impedance control</span>
+          <span class="tech-tag">Sim-to-real</span>
+        </div>
+      </div>
+    </div>
+    <div class="phase-row">
+      <div class="phase-year">
+        <div class="yr">Year</div>
+        <div class="num">03</div>
+      </div>
+      <div class="phase-content">
+        <h4>The Step — Assisted Ambulation in Controlled Environments</h4>
+        <p>The wheelchair is still there. It is no longer the primary mobility device. A full lower-body exoskeleton — or a hybrid walker-exo system — driven by the intent model built in years one and two, allows her to walk short distances in structured environments. "Walking" here is defined clinically and conservatively: supported, assisted, forward bipedal locomotion initiated and directed by her own intent signals. This is the Isaiah verse made physical. And it is not science fiction. It is the current trajectory of the field, accelerated.</p>
+        <div class="tech-tags">
+          <span class="tech-tag hot">Full lower-body exo</span>
+          <span class="tech-tag hot">Multi-modal gait planning</span>
+          <span class="tech-tag hot">Real-time safety PLC</span>
+          <span class="tech-tag">EEG integration (research)</span>
+          <span class="tech-tag">Adaptive orthotics</span>
+          <span class="tech-tag">Clinical trial framework</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="rule-ornament">· · ·</div>
+
+<div class="section">
+  <div class="section-label">Part III · The Robot Form Factor</div>
+  <h2>What Does the Body Look Like? The Honest Prediction.</h2>
+
+  <p>This is where the paper asks you to hold two things simultaneously: rigorous engineering honesty, and the willingness to state what three years of compounding AI progress actually implies. We will do both.</p>
+
+  <div class="form-grid">
+    <div class="form-cell">
+      <div class="form-era">Now · 2025</div>
+      <h5>The Powered Wheelchair</h5>
+      <p>Our starting point. Existing platform, modified with sensor arrays and intelligent control layer. She directs it. The machine assists. No new locomotion modality.</p>
+    </div>
+    <div class="form-cell">
+      <div class="form-era">Year 1–2 · 2026</div>
+      <h5>The Exo-Walker Frame</h5>
+      <p>An anterior support frame with powered hip and knee joints. She stands inside it. It walks; she directs. Think ReWalk or Ekso, radically personalised to her intent signals rather than a preset program.</p>
+    </div>
+    <div class="form-cell">
+      <div class="form-era">Year 2–3 · 2027</div>
+      <h5>The Soft Suit with Rigid Joints</h5>
+      <p>Textile-embedded actuators at hip, knee, and ankle. Lighter. Less stigmatising. Worn under clothing. A garment that walks. The "trousers" answer to your question — and it is the correct direction.</p>
+    </div>
+    <div class="form-cell">
+      <div class="form-era">Horizon · 2028+</div>
+      <h5>The Neuromuscular Interface</h5>
+      <p>Non-invasive EMG arrays reading residual motor signals that CP has corrupted but not eliminated. The machine amplifies what her nervous system is already trying to do. The exo becomes an extension, not a replacement.</p>
+    </div>
+  </div>
+
+  <h3>On the "shoe" question</h3>
+
+  <p>The instinct toward the shoe — a robotic device at the foot level that restores gait — is architecturally sound but sequentially premature for her case. Foot-level devices (like the work coming from MIT's biomechatronics group) work best when the proximal joints — hip and knee — are already functional. In severe CP, the spasticity and dysregulation begin at the hip. You build from the hip down, not the ankle up. The soft suit with powered hips is the correct near-term form factor. The intelligent shoe is a later-stage complement, not the starting point.</p>
+
+  <h3>What AI changes in three years</h3>
+
+  <p>The honest answer to "where will AI be in three years" for this application: <strong>the intent prediction problem is largely solved by 2027.</strong> The models that will exist — trained on ever-larger corpora of human motor intent data, fine-tuned to individual users in hours rather than months — will read her intent with the accuracy that current systems achieve only after years of user training. The hard problem shifts from "can the machine understand her" to "can the machine move her safely." The control problem is harder than the AI problem. The materials science of soft actuators is harder than the AI problem. The regulatory pathway is harder than the AI problem. None of these is unsolvable. None of them is solved yet.</p>
+</div>
+
+<div class="pullquote">
+  <p>In three years, the machine will understand her better than most people in the room. The question is whether we have built it a body worthy of that understanding.</p>
+  <div class="attr">Symbiotic Mobility Systems · Design Principle 7</div>
+</div>
+
+<div class="section">
+  <div class="section-label">Part IV · The Money</div>
+  <h2>What It Actually Costs — and What Each Level Buys</h2>
+
+  <p>We do not hide from the financial question. Transformative medical robotics has historically failed not for want of ideas but for want of honest cost modelling at the vision stage. Here is ours.</p>
+
+  <table class="funding-table">
+    <thead>
+      <tr>
+        <th>Commitment</th>
+        <th>What it builds</th>
+        <th>Team size</th>
+        <th>Realistic outcome</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>$100k–$500k</td>
+        <td>Phase 1 fully. Intelligent wheelchair system, multi-modal interface, longitudinal dataset, academic publication. A working system that changes her daily life.</td>
+        <td>3–5 engineers</td>
+        <td>A peer-reviewed result and a platform for phase 2. This is the family investment level.</td>
+      </tr>
+      <tr>
+        <td>$1M–$5M</td>
+        <td>Phases 1 and 2. Adds the exo-walker frame, the personalised foundation model, a clinical protocol, and 10–20 additional participants across the disability community.</td>
+        <td>15–30 engineers</td>
+        <td>A spinout company or a serious research lab. Silicon Valley seed territory. At this level you combine funds with 10–20 other families and move as a coalition.</td>
+      </tr>
+      <tr>
+        <td>$10M–$50M</td>
+        <td>All three phases. Full clinical trial. Regulatory pathway to CE marking or FDA breakthrough device designation. Soft suit development. Manufacturing partnership with an orthotics company.</td>
+        <td>100–300 engineers</td>
+        <td>A Series A company. One or two strategic investors who understand the market (aging population + disability + defence). This is where the product reaches other families.</td>
+      </tr>
+      <tr>
+        <td>$100M+</td>
+        <td>Full-stack exoskeletal platform company. Neuromuscular interface research. Multiple indication pipeline (CP, spinal cord injury, stroke). Global distribution.</td>
+        <td>500–3000 engineers</td>
+        <td>This is Ekso, ReWalk, Sarcos — but with a better AI stack and a founding story that no investor can ignore. This requires a co-founder with operational experience at scale. You find one.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>The architecture of this company, should it become one, is already correct: a 30-year software engineering lead with AI/ML depth as chief architect; two sons building the core system on a real patient who gives immediate feedback on every design decision; a founding story that is true, urgent, and human. These are not soft assets. They are the kind of founding conditions that Benchmark and a16z write about after the fact.</p>
+</div>
+
+<div class="rule-ornament">· · ·</div>
+
+<div class="section">
+  <div class="section-label">Part V · The Team</div>
+  <h2>On Building with 300 Engineers — or 3,000</h2>
+
+  <p>The question of team size is a question of phase. In phase one, three people who know the patient are worth more than thirty who don't. The most critical engineering decisions in year one — which signals she can reliably produce, what latency she can tolerate, what the safety boundaries must be — cannot be made from a distance. They are made by someone who has breakfast with her.</p>
+
+  <p>The AI coding agent era changes the calculus meaningfully. A team of five engineers with access to Claude Code, Cursor, and modern ML infrastructure ships at a velocity that would have required fifty engineers five years ago. This is not hype. This is the current reality of software development, and it means phase one is achievable at family scale without sacrificing technical ambition.</p>
+
+  <p>By phase two, you need specialists: a mechanical engineer who has built powered orthotics before, a controls engineer with impedance control experience, a clinical physiotherapist who understands CP biomechanics, a regulatory specialist. These are not 300-person-team hires. They are six to ten people who each represent irreplaceable domain knowledge. You hire them, or you find research partners at universities who have them.</p>
+
+  <p>By phase three, if the clinical results warrant it, you scale. But you scale toward the manufacturing and regulatory challenge, not the engineering challenge. The engineering by then is largely solved. What scales is the clinical validation, the manufacturing process, and the distribution infrastructure. That is when the 300-person team appears — and when the co-founder with operational experience becomes the most important hire.</p>
+</div>
+
+<div class="section">
+  <div class="section-label">Part VI · The Stanford Question</div>
+  <h2>What He Takes to Stanford — and What Stanford Gives Back</h2>
+
+  <p>The son who builds this system does not go to Stanford to learn robotics. He goes to Stanford because Stanford's Human-Centered AI Institute, CHARM Lab, and the Collaborative Haptics and Robotics in Medicine group are doing, in well-funded research settings, exactly what he has already done in his living room. He goes not as a student seeking knowledge but as a researcher seeking a platform, collaborators, and the credibility that allows the work to reach other families.</p>
+
+  <p>The application to Stanford is not an application. It is a presentation of results. A working system. A longitudinal dataset. A published paper. A documentary. A sister who moved through her garden on her own terms for the first time. These are not things that admissions officers evaluate on a rubric. They are things that professors forward to each other with a note that says: <em>you need to see this.</em></p>
+
+  <p>The direct admission pathway — not through community college transfer but through early research collaboration — is opened by exactly this kind of work. Email the CHARM Lab director with the paper. Email the HAI Human Performance Lab with the dataset. The academic world is not as closed as it appears. It opens very quickly for someone who shows up with something real.</p>
+</div>
+
+<div class="final-charge">
+  <h2>What Does It Take for Her to Walk?</h2>
+  <p>You asked the question directly, so we answer it directly.</p>
+  <p>It takes <strong>three years of disciplined building</strong>, beginning with what she can already do and treating every signal her body produces as information rather than limitation. It takes a <strong>father who has spent thirty years learning to build systems</strong> and is now pointing that knowledge at the most important system he will ever build. It takes <strong>a son who is not working on an interesting project</strong> — he is working on his sister. That is a different category of motivation entirely, and any investor, professor, or engineer who has seen what that produces knows the difference immediately.</p>
+  <p>It takes <strong>the honest acknowledgement that she may not walk in three years</strong>. She may walk in five. She may walk differently than we imagine. The exoskeleton may be a permanent prosthetic rather than a training device. The clinical definition of "walking" may shift as the system develops. <em>These are not failures. They are the normal shape of frontier work.</em></p>
+  <p>What is not acceptable — the answer that the engineering community has implicitly given for decades — is that she cannot walk because the problem is too hard. The problem is not too hard. It is merely unsolved. And the distance between unsolved and solved is, in every case in history, a team that decided to close it.</p>
+  <p><strong>Isaiah saw it first. You build it next.</strong></p>
+</div>
+
+<hr class="footnote-rule">
+<p class="footnote">1. Referenced technologies: ROS2 Humble, Jetson Orin NX, RPLidar S2, Intel RealSense D435, OpenGaze, MediaPipe Face Mesh, PyBullet/MuJoCo, Isaac Sim, ReWalk/Ekso exoskeletal architectures, MIT biomechatronics group ankle-foot prosthesis research.</p>
+<p class="footnote">2. Clinical references: HAI Stanford, CHARM Lab (Stanford), MIT-IBM Watson AI Lab motor intent research, ETH Zurich Sensory-Motor Systems Lab, Ekso Bionics clinical trial data (NCT02325297), Rewalk Robotics FDA clearance pathway (K131798).</p>
+<p class="footnote">3. This paper represents a private family research vision and does not constitute a clinical protocol, regulatory submission, or investment solicitation. All cost estimates are projections based on comparable research programmes and are subject to revision as technical scope is refined.</p>
+<p class="footnote">4. Isaiah 35:6, NIV. The verse was identified by the patient's brother as the founding text of this project.</p>
+
+</body>
+</html>
